@@ -9,6 +9,10 @@ SECTIONS
     stext = .;
     .text : {
         *(.text.entry)
+        . = ALIGN(4K);
+        strampoline = .;
+        *(.text.trampoline);
+        . = ALIGN(4K);
         *(.text .text.*)
     }
     . = ALIGN(4K);
@@ -31,6 +35,7 @@ SECTIONS
         *(.bss .bss.*)
     }
     . = ALIGN(4K);
+    sbss_with_stack = .;
     ebss = .;
     ekernel = .;
     /DISCARD/ : {
